@@ -5022,7 +5022,7 @@ roughnessFactor = 0.85;`)};let o=l.customProgramCacheKey?l.customProgramCacheKey
         void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 p = vUv - 0.5; float v = smoothstep(0.85, 0.25, length(p * vec2(1.0, 0.85)));
           vec3 g = c.rgb; float l = dot(g, vec3(0.299, 0.587, 0.114)); g = mix(vec3(l), g, 1.06); g = (g - 0.5) * 1.05 + 0.5; g *= mix(0.82, 1.0, v);
           gl_FragColor = vec4(g, c.a); }`}))}let b=new B,R=0,P=0;window.__realRender=()=>{let g=document.body.classList.contains("night");if(b.copy(e.sun.position).sub(e.sun.target.position).normalize(),s.visible=!0,n.uniforms.night.value=g?1:0,g&&(r.background=null),g)r.environment=h?h.texture:null,r.environmentIntensity=.06;else{r.background=null,c.sunPosition.value.copy(b),r.fog&&r.fog.color.copy(n.uniforms.hor.value),b.distanceTo(m)>.02&&(m.copy(b),f.material.uniforms.sunDir.value.copy(b),h&&h.dispose(),h=u.fromScene(p,.04),r.environment=h.texture);let x=Gt.clamp(b.y*3,0,1);r.environmentIntensity=.45+.35*x,o.toneMappingExposure=.95+.15*x}S?(o.getSize(v),(v.x!==R||v.y!==P)&&(R=v.x,P=v.y,S.setPixelRatio(o.getPixelRatio()),S.setSize(v.x,v.y)),y.enabled=!0,C&&(C.enabled=g),S.render()):o.render(r,i)},window.__realism={sky:s,gtao:y,composer:S,HQ:mt},a(),setTimeout(a,300)})();})();
-</script><script>window.__FOTOS={"A-AP104":[{"img":"fotos/A-AP104-living.webp","nome":"Living","x":0.75,"y":0.80,"az":272,"fov":62,"alcance":0.34}]};</script><script>// Maquete Viva — fotos internas por apartamento (teste).
+</script><script>window.__FOTOS={"A-AP104": [{"img": "fotos/A-AP104-living.webp", "nome": "Living", "x": 0.75, "y": 0.8, "az": 272, "fov": 62, "alcance": 0.34}], "A-AP101": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.57, "y": 0.36, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.71, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP301": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.57, "y": 0.36, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.71, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP201": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.58, "y": 0.355, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.74, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP401": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.58, "y": 0.355, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.74, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP504": [{"img": "fotos/A-AP504-living.webp", "nome": "Living", "x": 0.87, "y": 0.365, "az": 268, "fov": 46, "alcance": 0.5, "nivel": 0}]};</script><script>// Maquete Viva — fotos internas por apartamento (teste).
 // window.__FOTOS = { 'A-AP104': [{ img, nome, x, y, az, fov }] }  x,y = posição na planta (0–1); az = direção em graus (0 = para cima, 90 = direita).
 (function () {
   const F = window.__FOTOS || {};
@@ -5076,7 +5076,9 @@ roughnessFactor = 0.85;`)};let o=l.customProgramCacheKey?l.customProgramCacheKey
     const btn = $('#pd-apto'); if (!btn) return;
     btn.querySelectorAll('.fov-layer').forEach((n) => n.remove());
     const note = $('#pl-dock .pd-note'); if (note) note.querySelectorAll('.pd-fnote').forEach((n) => n.remove());
-    const st = window.__app && window.__app.state, id = st && st.selected, list = id && F[id];
+    const st = window.__app && window.__app.state, id = st && st.selected;
+    const lv = $('#pd-lv'), bs = lv && !lv.hidden ? [...lv.querySelectorAll('button')] : [], nv = Math.max(0, bs.findIndex((b) => b.getAttribute('aria-pressed') === 'true'));
+    const list = id && F[id] && F[id].filter((f) => (f.nivel || 0) === nv);
     const img = btn.querySelector('img');
     if (!list || !list.length || !img || !img.naturalWidth || $('#pl-dock').hidden) return;
     // retângulo real da imagem dentro do botão (object-fit: contain)
@@ -5106,6 +5108,7 @@ roughnessFactor = 0.85;`)};let o=l.customProgramCacheKey?l.customProgramCacheKey
     const esp = $('#espelho'); if (esp) new MutationObserver(markCells).observe(esp, { childList: true });
     const dock = $('#pl-dock'), img = $('#pd-apto img');
     if (dock) new MutationObserver(() => setTimeout(drawFov, 60)).observe(dock, { attributes: true, attributeFilter: ['hidden'] });
+    const lvb = $('#pd-lv'); if (lvb) lvb.addEventListener('click', () => setTimeout(drawFov, 150));
     if (img) { img.addEventListener('load', drawFov); new MutationObserver(() => setTimeout(drawFov, 60)).observe(img, { attributes: true, attributeFilter: ['src'] }); }
     addEventListener('resize', () => setTimeout(drawFov, 80));
   }
