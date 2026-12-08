@@ -5088,7 +5088,7 @@ roughnessFactor = 0.85;`)};let o=l.customProgramCacheKey?l.customProgramCacheKey
     list.forEach((f, i) => {
       const x = f.x * w, y = f.y * h, len = (f.alcance || 0.3) * w, a = (f.az - 90) * Math.PI / 180, hf = (f.fov || 60) * Math.PI / 360;
       const p1 = [x + Math.cos(a - hf) * len, y + Math.sin(a - hf) * len], p2 = [x + Math.cos(a + hf) * len, y + Math.sin(a + hf) * len];
-      svg += `<g transform="translate(${x} ${y}) scale(${len})"><path d="M0 0 L${(p1[0] - x) / len} ${(p1[1] - y) / len} A1 1 0 0 1 ${(p2[0] - x) / len} ${(p2[1] - y) / len} Z" fill="url(#fovg)" stroke="#e8893a" stroke-width="${1.5 / len}" stroke-opacity=".9"/></g>`;
+      svg += `<g transform="translate(${x} ${y}) scale(${len})"><path d="M0 0 L${(p1[0] - x) / len} ${(p1[1] - y) / len} A1 1 0 0 1 ${(p2[0] - x) / len} ${(p2[1] - y) / len} Z" fill="none" stroke="#e8893a" stroke-width="${1.5 / len}" stroke-opacity=".9"/></g>`;
     });
     layer.innerHTML = svg + '</svg>';
     list.forEach((f) => {
