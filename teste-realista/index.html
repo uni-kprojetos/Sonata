@@ -5022,4 +5022,92 @@ roughnessFactor = 0.85;`)};let o=l.customProgramCacheKey?l.customProgramCacheKey
         void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 p = vUv - 0.5; float v = smoothstep(0.85, 0.25, length(p * vec2(1.0, 0.85)));
           vec3 g = c.rgb; float l = dot(g, vec3(0.299, 0.587, 0.114)); g = mix(vec3(l), g, 1.06); g = (g - 0.5) * 1.05 + 0.5; g *= mix(0.82, 1.0, v);
           gl_FragColor = vec4(g, c.a); }`}))}let b=new B,R=0,P=0;window.__realRender=()=>{let g=document.body.classList.contains("night");if(b.copy(e.sun.position).sub(e.sun.target.position).normalize(),s.visible=!0,n.uniforms.night.value=g?1:0,g&&(r.background=null),g)r.environment=h?h.texture:null,r.environmentIntensity=.06;else{r.background=null,c.sunPosition.value.copy(b),r.fog&&r.fog.color.copy(n.uniforms.hor.value),b.distanceTo(m)>.02&&(m.copy(b),f.material.uniforms.sunDir.value.copy(b),h&&h.dispose(),h=u.fromScene(p,.04),r.environment=h.texture);let x=Gt.clamp(b.y*3,0,1);r.environmentIntensity=.45+.35*x,o.toneMappingExposure=.95+.15*x}S?(o.getSize(v),(v.x!==R||v.y!==P)&&(R=v.x,P=v.y,S.setPixelRatio(o.getPixelRatio()),S.setSize(v.x,v.y)),y.enabled=!0,C&&(C.enabled=g),S.render()):o.render(r,i)},window.__realism={sky:s,gtao:y,composer:S,HQ:mt},a(),setTimeout(a,300)})();})();
+</script><script>window.__FOTOS={"A-AP104":[{"img":"fotos/A-AP104-living.webp","nome":"Living","x":0.75,"y":0.80,"az":272,"fov":62,"alcance":0.34}]};</script><script>// Maquete Viva — fotos internas por apartamento (teste).
+// window.__FOTOS = { 'A-AP104': [{ img, nome, x, y, az, fov }] }  x,y = posição na planta (0–1); az = direção em graus (0 = para cima, 90 = direita).
+(function () {
+  const F = window.__FOTOS || {};
+  const $ = (s) => document.querySelector(s);
+  const CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4 7.500 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.500L15 4H9Zm3 5a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9Z"/></svg>';
+  const css = document.createElement('style');
+  css.textContent = `
+  .cell{position:relative}
+  .cell .fcam{position:absolute;left:2px;bottom:1px;width:10px;height:10px;color:#fff;opacity:.95;pointer-events:none;filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}
+  .cell[data-status="reservada"] .fcam{color:#2b1c00}
+  .cell .fcam svg{display:block;width:100%;height:100%}
+  #pd-apto{position:relative}
+  .fov-layer{position:absolute;pointer-events:none}
+  .fov-layer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .fov-pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#e8893a;border:2px solid #fff;color:#fff;display:grid;place-items:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 6px rgba(0,0,0,.4);padding:0}
+  .fov-pin svg{width:13px;height:13px}
+  .fov-pin:hover,.fov-pin:focus-visible{transform:scale(1.15)}
+  #foto-card{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(10,16,24,.55);padding:16px}
+  #foto-card[hidden]{display:none!important}
+  #foto-card figure{margin:0;background:var(--panel-solid,#fafcfa);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.4);padding:8px;max-width:min(94vw,1200px)}
+  #foto-card img{display:block;max-width:100%;max-height:calc(100vh - 110px);border-radius:8px}
+  #foto-card figcaption{display:flex;align-items:center;gap:10px;padding:7px 4px 1px 6px;font-size:13px;color:var(--fg,#17211d)}
+  #foto-card figcaption span{color:var(--muted,#5a6862);font-size:11.5px;margin-right:auto}
+  #foto-card button{border:0;background:var(--chip,#e3e9e5);border-radius:7px;width:30px;height:30px;font-size:18px;cursor:pointer;color:inherit}
+  .pd-fnote{color:#e8893a;font-weight:600}`;
+  document.head.appendChild(css);
+
+  // 1) câmera no quadrado do espelho
+  function markCells() {
+    document.querySelectorAll('#espelho .cell[data-id]').forEach((c) => {
+      const has = !!(F[c.dataset.id] && F[c.dataset.id].length);
+      const cur = c.querySelector('.fcam');
+      if (has && !cur) { const s = document.createElement('span'); s.className = 'fcam'; s.innerHTML = CAM; c.appendChild(s); c.title = (c.title ? c.title + ' · ' : '') + 'tem imagens internas'; }
+      if (!has && cur) cur.remove();
+    });
+  }
+  // 2) ângulo de visão na planta do apartamento
+  const card = document.createElement('div');
+  card.id = 'foto-card'; card.hidden = true;
+  card.innerHTML = '<figure><img alt=""><figcaption><b></b><span></span><button type="button" aria-label="Fechar">×</button></figcaption></figure>';
+  document.body.appendChild(card);
+  card.addEventListener('click', (e) => { if (e.target === card || e.target.closest('button')) card.hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') card.hidden = true; });
+  function openFoto(f, id) {
+    card.querySelector('img').src = f.img; card.querySelector('img').alt = f.nome;
+    card.querySelector('b').textContent = f.nome; card.querySelector('span').textContent = 'Apto ' + id.split('AP')[1] + ' · imagem ilustrativa';
+    card.hidden = false;
+  }
+  function drawFov() {
+    const btn = $('#pd-apto'); if (!btn) return;
+    btn.querySelectorAll('.fov-layer').forEach((n) => n.remove());
+    const note = $('#pl-dock .pd-note'); if (note) note.querySelectorAll('.pd-fnote').forEach((n) => n.remove());
+    const st = window.__app && window.__app.state, id = st && st.selected, list = id && F[id];
+    const img = btn.querySelector('img');
+    if (!list || !list.length || !img || !img.naturalWidth || $('#pl-dock').hidden) return;
+    // retângulo real da imagem dentro do botão (object-fit: contain)
+    const bw = img.clientWidth, bh = img.clientHeight, k = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+    const w = img.naturalWidth * k, h = img.naturalHeight * k;
+    const layer = document.createElement('div'); layer.className = 'fov-layer';
+    layer.style.cssText = `left:${img.offsetLeft + (bw - w) / 2}px;top:${img.offsetTop + (bh - h) / 2}px;width:${w}px;height:${h}px`;
+    let svg = `<svg viewBox="0 0 ${w} ${h}"><defs><radialGradient id="fovg" gradientUnits="userSpaceOnUse" r="1"><stop offset="0" stop-color="#e8893a" stop-opacity=".75"/><stop offset="1" stop-color="#e8893a" stop-opacity=".08"/></radialGradient></defs>`;
+    list.forEach((f, i) => {
+      const x = f.x * w, y = f.y * h, len = (f.alcance || 0.3) * w, a = (f.az - 90) * Math.PI / 180, hf = (f.fov || 60) * Math.PI / 360;
+      const p1 = [x + Math.cos(a - hf) * len, y + Math.sin(a - hf) * len], p2 = [x + Math.cos(a + hf) * len, y + Math.sin(a + hf) * len];
+      svg += `<g transform="translate(${x} ${y}) scale(${len})"><path d="M0 0 L${(p1[0] - x) / len} ${(p1[1] - y) / len} A1 1 0 0 1 ${(p2[0] - x) / len} ${(p2[1] - y) / len} Z" fill="url(#fovg)" stroke="#e8893a" stroke-width="${1.5 / len}" stroke-opacity=".9"/></g>`;
+    });
+    layer.innerHTML = svg + '</svg>';
+    list.forEach((f) => {
+      const b = document.createElement('span'); b.className = 'fov-pin'; b.setAttribute('role', 'button'); b.tabIndex = 0; b.title = 'Ver imagem: ' + f.nome;
+      b.style.left = f.x * w + 'px'; b.style.top = f.y * h + 'px'; b.innerHTML = CAM;
+      const go = (e) => { e.stopPropagation(); e.preventDefault(); openFoto(f, id); };
+      b.addEventListener('click', go); b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+      layer.appendChild(b);
+    });
+    btn.appendChild(layer);
+    if (note) { const s = document.createElement('span'); s.className = 'pd-fnote'; s.textContent = ' · toque na câmera para ver a imagem daquele ponto'; note.appendChild(s); }
+  }
+  function start() {
+    markCells();
+    const esp = $('#espelho'); if (esp) new MutationObserver(markCells).observe(esp, { childList: true });
+    const dock = $('#pl-dock'), img = $('#pd-apto img');
+    if (dock) new MutationObserver(() => setTimeout(drawFov, 60)).observe(dock, { attributes: true, attributeFilter: ['hidden'] });
+    if (img) { img.addEventListener('load', drawFov); new MutationObserver(() => setTimeout(drawFov, 60)).observe(img, { attributes: true, attributeFilter: ['src'] }); }
+    addEventListener('resize', () => setTimeout(drawFov, 80));
+  }
+  (function wait() { window.__ready && window.__app ? start() : setTimeout(wait, 200); })();
+})();
 </script></body></html>
