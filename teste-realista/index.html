@@ -5022,7 +5022,7 @@ roughnessFactor = 0.85;`)};let o=l.customProgramCacheKey?l.customProgramCacheKey
         void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 p = vUv - 0.5; float v = smoothstep(0.85, 0.25, length(p * vec2(1.0, 0.85)));
           vec3 g = c.rgb; float l = dot(g, vec3(0.299, 0.587, 0.114)); g = mix(vec3(l), g, 1.06); g = (g - 0.5) * 1.05 + 0.5; g *= mix(0.82, 1.0, v);
           gl_FragColor = vec4(g, c.a); }`}))}let b=new B,R=0,P=0;window.__realRender=()=>{let g=document.body.classList.contains("night");if(b.copy(e.sun.position).sub(e.sun.target.position).normalize(),s.visible=!0,n.uniforms.night.value=g?1:0,g&&(r.background=null),g)r.environment=h?h.texture:null,r.environmentIntensity=.06;else{r.background=null,c.sunPosition.value.copy(b),r.fog&&r.fog.color.copy(n.uniforms.hor.value),b.distanceTo(m)>.02&&(m.copy(b),f.material.uniforms.sunDir.value.copy(b),h&&h.dispose(),h=u.fromScene(p,.04),r.environment=h.texture);let x=Gt.clamp(b.y*3,0,1);r.environmentIntensity=.45+.35*x,o.toneMappingExposure=.95+.15*x}S?(o.getSize(v),(v.x!==R||v.y!==P)&&(R=v.x,P=v.y,S.setPixelRatio(o.getPixelRatio()),S.setSize(v.x,v.y)),y.enabled=!0,C&&(C.enabled=g),S.render()):o.render(r,i)},window.__realism={sky:s,gtao:y,composer:S,HQ:mt},a(),setTimeout(a,300)})();})();
-</script><script>window.__FOTOS={"A-AP104": [{"img": "fotos/A-AP104-living.webp", "nome": "Living", "x": 0.75, "y": 0.8, "az": 272, "fov": 62, "alcance": 0.34}], "A-AP101": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.57, "y": 0.36, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.71, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP301": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.57, "y": 0.36, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.71, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP201": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.58, "y": 0.355, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.74, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP401": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.58, "y": 0.355, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.74, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP504": [{"img": "fotos/A-AP504-living.webp", "nome": "Living", "x": 0.87, "y": 0.365, "az": 268, "fov": 46, "alcance": 0.5, "nivel": 0}]};</script><script>window.__FOTOS_COMUM={"sigla": "SLF", "titulo": "Térreo · Áreas comuns", "planta": "fotos/terreo.webp", "apos": "A-AP107", "fotos": [{"img": "fotos/comum-salao-1.webp", "nome": "Salão de festas", "x": 0.2913, "y": 0.605, "az": 90, "fov": 100, "alcance": 0.07}, {"img": "fotos/comum-salao-2.webp", "nome": "Salão de festas · mesa e cozinha", "x": 0.3313, "y": 0.6905, "az": 0, "fov": 70, "alcance": 0.1}, {"img": "fotos/comum-piscina.webp", "nome": "Piscina coberta", "x": 0.264, "y": 0.4806, "az": 193, "fov": 80, "alcance": 0.085}, {"img": "fotos/comum-academia.webp", "nome": "Academia", "x": 0.2587, "y": 0.4355, "az": 343, "fov": 85, "alcance": 0.06}, {"img": "fotos/comum-hall-1.webp", "nome": "Hall", "x": 0.68, "y": 0.3204, "az": 180, "fov": 90, "alcance": 0.065}, {"img": "fotos/comum-hall-2.webp", "nome": "Hall · pé-direito", "x": 0.6213, "y": 0.3748, "az": 90, "fov": 50, "alcance": 0.085}]};</script><script>// Maquete Viva — fotos internas por apartamento (teste).
+</script><script>window.__FOTOS={"A-AP104": [{"img": "fotos/A-AP104-living.webp", "nome": "Living", "x": 0.75, "y": 0.8, "az": 272, "fov": 62, "alcance": 0.34}], "A-AP101": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.57, "y": 0.36, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.71, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP301": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.57, "y": 0.36, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.71, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP201": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.58, "y": 0.355, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.74, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP401": [{"img": "fotos/F01-living.webp", "nome": "Living", "x": 0.58, "y": 0.355, "az": 0, "fov": 86, "alcance": 0.3}, {"img": "fotos/F01-suite.webp", "nome": "Suíte", "x": 0.74, "y": 0.71, "az": 180, "fov": 66, "alcance": 0.26}], "A-AP504": [{"img": "fotos/A-AP504-living.webp", "nome": "Living", "x": 0.87, "y": 0.365, "az": 268, "fov": 46, "alcance": 0.5, "nivel": 0}]};</script><script>window.__FOTOS_COMUM={"sigla": "SLF", "titulo": "Áreas comuns", "apos": "A-AP107", "plantas": [{"nome": "Salão de festas e lazer", "planta": "fotos/slf.webp", "fotos": [{"img": "fotos/comum-salao-1.webp", "nome": "Salão de festas", "x": 0.595, "y": 0.5149, "az": 90, "fov": 100, "alcance": 0.27}, {"img": "fotos/comum-salao-2.webp", "nome": "Salão de festas · mesa e cozinha", "x": 0.728, "y": 0.6809, "az": 0, "fov": 70, "alcance": 0.4}, {"img": "fotos/comum-piscina.webp", "nome": "Piscina coberta", "x": 0.5137, "y": 0.3059, "az": 193, "fov": 80, "alcance": 0.32}, {"img": "fotos/comum-academia.webp", "nome": "Academia", "x": 0.5285, "y": 0.214, "az": 335, "fov": 85, "alcance": 0.27}]}, {"nome": "Hall", "planta": "fotos/hall.webp", "fotos": [{"img": "fotos/comum-hall-1.webp", "nome": "Hall", "x": 0.4706, "y": 0.3565, "az": 180, "fov": 90, "alcance": 0.3}, {"img": "fotos/comum-hall-2.webp", "nome": "Hall · pé-direito", "x": 0.2118, "y": 0.6609, "az": 90, "fov": 50, "alcance": 0.4}]}]};</script><script>// Maquete Viva — fotos internas por apartamento (teste).
 // window.__FOTOS = { 'A-AP104': [{ img, nome, x, y, az, fov }] }  x,y = posição na planta (0–1); az = direção em graus (0 = para cima, 90 = direita).
 (function () {
   const F = window.__FOTOS || {}, C = window.__FOTOS_COMUM;
@@ -5059,7 +5059,11 @@ roughnessFactor = 0.85;`)};let o=l.customProgramCacheKey?l.customProgramCacheKey
   #comum-card figcaption{display:flex;align-items:center;gap:10px;padding:1px 4px 7px 6px;font-size:13px;color:var(--fg,#17211d)}
   #comum-card figcaption span{color:#e8893a;font-size:11.5px;font-weight:600;margin-right:auto}
   #comum-card button{border:0;background:var(--chip,#e3e9e5);border-radius:7px;width:30px;height:30px;font-size:18px;cursor:pointer;color:inherit}
-  #comum-card .cm-wrap{position:relative;line-height:0}
+  #comum-card .cm-tabs{display:flex;gap:4px;font-style:normal}
+  #comum-card .cm-tab{width:auto;height:26px;padding:0 10px;font:500 12px var(--f-body,sans-serif);border-radius:13px}
+  #comum-card .cm-tab[aria-pressed="true"]{background:var(--fg,#17211d);color:var(--panel-solid,#fff)}
+  #comum-card figcaption{flex-wrap:wrap}
+  #comum-card .cm-wrap{position:relative;line-height:0;text-align:center}
   #comum-card .cm-wrap>img{display:block;max-width:100%;max-height:calc(100vh - 90px);border-radius:8px}`;
   document.head.appendChild(css);
 
@@ -5071,7 +5075,7 @@ roughnessFactor = 0.85;`)};let o=l.customProgramCacheKey?l.customProgramCacheKey
       if (has && !cur) { const s = document.createElement('span'); s.className = 'fcam'; s.innerHTML = CAM_O; c.appendChild(s); c.title = (c.title ? c.title + ' · ' : '') + 'tem imagens internas'; }
       if (!has && cur) cur.remove();
     });
-    if (C && C.fotos && C.fotos.length) {
+    if (C && C.plantas && C.plantas.length) {
       const prev = document.querySelector('#espelho .cell[data-id="' + C.apos + '"]'), sp = prev && prev.nextElementSibling;
       if (sp && sp.classList.contains('empty')) {
         sp.className = 'cell comum'; sp.textContent = C.sigla; sp.setAttribute('role', 'button'); sp.tabIndex = 0; sp.title = C.titulo + ' · imagens';
@@ -5093,21 +5097,31 @@ roughnessFactor = 0.85;`)};let o=l.customProgramCacheKey?l.customProgramCacheKey
   function openComum() {
     if (!cm) {
       cm = document.createElement('div'); cm.id = 'comum-card'; cm.hidden = true;
-      cm.innerHTML = '<figure><figcaption><b></b><span>toque na câmera para ver a imagem daquele ponto</span><button type="button" aria-label="Fechar">×</button></figcaption><div class="cm-wrap"><img alt=""></div></figure>';
+      cm.innerHTML = '<figure><figcaption><b></b><i class="cm-tabs"></i><span>toque na câmera para ver a imagem</span><button type="button" aria-label="Fechar">×</button></figcaption><div class="cm-wrap"><img alt=""></div></figure>';
       document.body.appendChild(cm);
-      cm.addEventListener('click', (e) => { if (e.target === cm || e.target.closest('figcaption button')) cm.hidden = true; });
+      cm.addEventListener('click', (e) => { if (e.target === cm || e.target.closest('figcaption>button')) cm.hidden = true; });
       cm.querySelector('b').textContent = C.titulo;
-      const im = cm.querySelector('img'); im.alt = 'Planta ' + C.titulo;
-      im.addEventListener('load', drawComum); im.src = C.planta;
+      const tabs = cm.querySelector('.cm-tabs');
+      tabs.innerHTML = C.plantas.map((p, i) => `<button type="button" class="cm-tab" data-i="${i}">${p.nome}</button>`).join('');
+      tabs.addEventListener('click', (e) => { const b = e.target.closest('.cm-tab'); if (b) setComum(+b.dataset.i); });
+      cm.querySelector('img').addEventListener('load', drawComum);
+      setComum(0);
     }
     cm.hidden = false; setTimeout(drawComum, 30);
+  }
+  let cmI = 0;
+  function setComum(i) {
+    cmI = i; const p = C.plantas[i], im = cm.querySelector('.cm-wrap img');
+    cm.querySelectorAll('.cm-tab').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    cm.querySelectorAll('.fov-layer').forEach((n) => n.remove());
+    im.alt = 'Planta · ' + p.nome; im.src = p.planta; setTimeout(drawComum, 30);
   }
   function drawComum() {
     if (!cm || cm.hidden) return;
     const wrap = cm.querySelector('.cm-wrap'), im = wrap.querySelector('img');
     wrap.querySelectorAll('.fov-layer').forEach((n) => n.remove());
-    if (!im.naturalWidth) return;
-    const layer = fovLayer(C.fotos, im.clientWidth, im.clientHeight, C.titulo);
+    if (!im.naturalWidth || !im.complete) return;
+    const layer = fovLayer(C.plantas[cmI].fotos, im.clientWidth, im.clientHeight, C.titulo);
     layer.style.cssText = 'left:0;top:0;width:' + im.clientWidth + 'px;height:' + im.clientHeight + 'px';
     wrap.appendChild(layer);
   }
